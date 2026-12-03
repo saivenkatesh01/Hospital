@@ -18,6 +18,7 @@ import com.example.doctor_service.model.Doctor;
 import com.example.doctor_service.service.DoctorService;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 
 @RestController 
 @RequestMapping("/api")
@@ -33,8 +34,8 @@ public class DoctorController {
     }
 
     @PostMapping("/v1/doctor")
-    public ResponseEntity<Doctor>addDoctor(@RequestBody @Valid Doctor doctor){
-        logger.info("entered addDoctor method"+ doctor.getDoctorName());
+    public ResponseEntity<Doctor>addDoctor(@Valid @RequestBody Doctor doctor){
+        logger.info("entered addDoctor method "+ doctor.getDoctorName());
         return ResponseEntity.ok(doctorService.addDoctor(doctor));
     }
 
@@ -44,7 +45,7 @@ public class DoctorController {
     }
 
     @GetMapping("/v1/doctor")
-    public ResponseEntity<Doctor> getDoctorById(@Valid @RequestParam Integer doctorId){
+    public ResponseEntity<Doctor> getDoctorById(@RequestParam @Positive(message = "ID must be postive")Integer doctorId){
         return ResponseEntity.ok(doctorService.getDoctorById(doctorId));
     }
 
@@ -53,10 +54,10 @@ public class DoctorController {
     //     return ResponseEntity.ok(doctorService.updateDoctor(doctor));
     // }
 
-    // @DeleteMapping("/v1/doctor")
-    // public ResponseEntity<Doctor> deleteDoctorById(@Valid @RequestParam Integer doctorId){
-    //     return ResponseEntity.ok(doctorService.deleteDoctorById(doctorId));
-    // }
+    @DeleteMapping("/v1/doctor")
+    public ResponseEntity<Doctor> deleteDoctorById(@Valid @RequestParam Integer doctorId){
+        return ResponseEntity.ok(doctorService.deleteDoctorById(doctorId));
+    }
 
     
 

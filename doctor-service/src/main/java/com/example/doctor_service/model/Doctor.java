@@ -44,8 +44,8 @@ public class Doctor {
     @PositiveOrZero(message = "Fees cannot be negative")
     private BigDecimal consultationFee;
 
-    @NotNull(message  = "Availability required") 
-    private boolean availability;
+    @NotNull(message = "Availability is required")
+    private Boolean availability;
 
     public Integer getDoctorId() {
         return doctorId;
@@ -97,18 +97,18 @@ public class Doctor {
     }
 
 
-    public boolean isAvailability() {
+    public Boolean getAvailability() {
         return availability;
     }
 
 
-    public void setAvailability(boolean availability) {
+    public void setAvailability(Boolean availability) {
         this.availability = availability;
     }
 
 
     public Doctor(Integer doctorId, String doctorName, String specialization, String doctorContact,
-            BigDecimal consultationFee, boolean availability) {
+            BigDecimal consultationFee, Boolean availability) {
         this.doctorId = doctorId;
         this.doctorName = doctorName;
         this.specialization = specialization;

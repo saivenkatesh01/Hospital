@@ -1,10 +1,12 @@
 package com.example.Hospital.exceptions;
 
-import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -37,13 +39,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
 
     @Override 
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request ){
-         List<String> errors = ex.getBindingResult()
-            .getFieldErrors()
-            .stream()
-            .map(error ->
-                    error.getField() + ": " + error.getDefaultMessage())
-            .toList();
-
+          Map<String,String> errors = ex.getBindingResult()
+                                .getFieldErrors()
+                                .stream()
+                                .collect(Collectors.toMap(
+                                    FieldError::getField, 
+                                    FieldError::getDefaultMessage, 
+                                    (existingMessage, newMessage) -> existingMessage));
     ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
             HttpStatus.BAD_REQUEST,
             "Request validation failed"

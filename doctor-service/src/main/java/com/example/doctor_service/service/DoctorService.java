@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.doctor_service.exceptions.InvalidInputException;
+import com.example.doctor_service.exceptions.UserNotFoundException;
 import com.example.doctor_service.model.Doctor;
 import com.example.doctor_service.repository.DoctorRepository;
 
@@ -19,7 +21,7 @@ public class DoctorService {
 
 
     public Doctor addDoctor(Doctor doctor) {
-        // if (doctor == null) throw InvalidInputException("Doctor object is null");
+        if (doctor == null) throw new InvalidInputException("Doctor object is null");
         doctorRepository.save(doctor);
         return doctor;
     }
@@ -29,15 +31,19 @@ public class DoctorService {
     }
 
     public Doctor getDoctorById(Integer doctorId){
-        return doctorRepository.findById(doctorId).orElse(null);
+        return doctorRepository.findById(doctorId).orElseThrow(() -> new UserNotFoundException("Doctor with id "+doctorId + " not found."));
     }
 
-    // public Doctor updateDoctor(Doctor doctor){
+    // public Doctor updateDoctor(Doctor doctor){/
+    //     Doctor doctor = doctorRepository.findById(doctor.getDoctorId()).orElseThrow(() -> new UserNotFoundException("Doctor with id "+doctor.getDoctorId() + " not found."));
+
     //     return doctorRepository.update
     // }
 
-    // public Doctor deleteDoctorById(Integer doctorId){
-    //     return doctorRepository.deleteById(doctorId).orElse(null);
-    // }
+    public Doctor deleteDoctorById(Integer doctorId){
+        Doctor doctor = doctorRepository.findById(doctorId).orElseThrow(() -> new UserNotFoundException("Doctor with id "+doctorId + " not found."));
+        doctorRepository.deleteById(doctorId);
+        return doctor;
+    }
 
 }

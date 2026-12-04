@@ -35,3 +35,6 @@ build/
 
 ### manual git ignore files ###
 **/src/main/resources/credentials.properties
+
+###private key used for jwt is ignored
+auth-service/src/main/resources/keys/private.pem
